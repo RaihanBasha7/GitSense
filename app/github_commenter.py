@@ -8,6 +8,7 @@ g = Github(os.getenv("GITHUB_TOKEN"))
 def post_review_comments(repo_name, pr_number, commit_id, comments):
 
     print("🚀 Entered post_review_comments")
+    print("🔥 VERSION 2 DEBUG ACTIVE")
     print(f"Comments count: {len(comments)}")
 
     repo = g.get_repo(repo_name)
