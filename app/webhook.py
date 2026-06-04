@@ -34,6 +34,9 @@ async def github_webhook(request: Request):
             print("\n🤖 AI REVIEW:\n", review)
 
             # ✅ POST TO GITHUB
+            print("🚀 About to post comments")
+            print(type(review))
+            print(review)
             if isinstance(review, list):
                 post_review_comments(repo_name, pr_number, commit_id, review)
 
