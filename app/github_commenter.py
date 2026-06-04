@@ -9,14 +9,20 @@ def post_review_comments(repo_name, pr_number, commit_id, comments):
 
     print("🚀 Entered post_review_comments")
     print("🔥 VERSION 2 DEBUG ACTIVE")
-    print(f"Comments count: {len(comments)}")
 
+    print("📦 Getting repo")
     repo = g.get_repo(repo_name)
+    print("📥 Getting PR")
     pr = repo.get_pull(pr_number)
 
+    print("✅ Repo and PR loaded")
     commit_id = pr.head.sha
 
-    for c in comments:
+    print("📋 About to iterate comments")
+    print(type(comments))
+    print(len(comments))
+
+    for index, c in comments:
 
         print("🔍 Processing comment")
         print(c)
@@ -83,4 +89,4 @@ def post_review_comments(repo_name, pr_number, commit_id, comments):
 
         except Exception as e:
 
-            print(f"❌ Failed to post comment: {e}")
+            print(f"💥 OUTER ERROR: {e}")
