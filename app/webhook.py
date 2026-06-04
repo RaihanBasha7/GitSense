@@ -38,7 +38,17 @@ async def github_webhook(request: Request):
             print(type(review))
             print(review)
             if isinstance(review, list):
-                post_review_comments(repo_name, pr_number, commit_id, review)
+
+                print("🔥 Calling post_review_comments")
+
+                post_review_comments(
+                    repo_name,
+                    pr_number,
+                    commit_id,
+                    review
+                )
+
+                print("🔥 Finished post_review_comments")
 
             return {"status": "review posted"}
 

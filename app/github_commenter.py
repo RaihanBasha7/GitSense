@@ -7,6 +7,9 @@ g = Github(os.getenv("GITHUB_TOKEN"))
 
 def post_review_comments(repo_name, pr_number, commit_id, comments):
 
+    print("🚀 Entered post_review_comments")
+    print(f"Comments count: {len(comments)}")
+
     repo = g.get_repo(repo_name)
     pr = repo.get_pull(pr_number)
 
@@ -31,7 +34,8 @@ def post_review_comments(repo_name, pr_number, commit_id, comments):
 
                 if line_no <= 0:
                     continue
-
+                
+                print(f"Posting inline comment: {file_path}:{line_no}")
                 pr.create_review_comment(
                     body=comment_body,
                     commit=commit_id,
@@ -40,6 +44,7 @@ def post_review_comments(repo_name, pr_number, commit_id, comments):
                 )
 
                 print("✅ Inline comment posted")
+                print("💾 Saving review")
                 save_review(
     developer="unknown",
     repo_name=repo_name,
