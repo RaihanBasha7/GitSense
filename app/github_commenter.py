@@ -17,6 +17,9 @@ def post_review_comments(repo_name, pr_number, commit_id, comments):
 
     for c in comments:
 
+        print("🔍 Processing comment")
+        print(c)
+
         try:
 
             comment_body = f"[{c['severity'].upper()}] {c['comment']}"
@@ -28,8 +31,11 @@ def post_review_comments(repo_name, pr_number, commit_id, comments):
             # Format: "file.py:15"
             # --------------------------------
             if isinstance(line, str) and ":" in line:
+                print("✅ Valid inline comment format")
 
                 file_path, line_no = line.split(":")
+                print(f"File: {file_path}")
+                print(f"Line No: {line_no}")
                 line_no = int(line_no)
 
                 if line_no <= 0:
